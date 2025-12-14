@@ -132,7 +132,7 @@ const PersonalInfoSection = () => {
                   {/* Card info */}
                   <div className="p-6 text-center bg-card">
                     <h3 className="font-serif text-xl text-display mb-1">Daniella Anne</h3>
-                    <p className="text-sm text-body">Student Intern</p>
+                    <p className="text-sm text-body">HCDC Student</p>
                   </div>
                 </div>
                 
