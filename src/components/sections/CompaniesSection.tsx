@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from "react";
 interface Company {
   id: number;
   name: string;
-  role: string;
+  location: string;
   period: string;
   description: string;
 }
@@ -11,17 +11,38 @@ interface Company {
 const companies: Company[] = [
   {
     id: 1,
-    name: "Company Name",
-    role: "Intern Position",
-    period: "2024",
-    description: "Brief description of the role and key responsibilities undertaken during the internship period.",
+    name: "WORLDTECH INFORMATION SOLUTIONS",
+    location: "Cebu",
+    period: "Nov 19, 2025",
+    description: "Visited during the educational tour. Experienced their workspace and engaged with their team activities.",
   },
   {
     id: 2,
-    name: "Organization",
-    role: "Trainee",
-    period: "2024",
-    description: "Overview of the learning experience and professional skills developed through hands-on work.",
+    name: "RIVAN IT CEBU",
+    location: "Cebu",
+    period: "Nov 20, 2025",
+    description: "Learned about IT certifications and their importance in the technology industry. The team was engaging and provided excellent educational insights.",
+  },
+  {
+    id: 3,
+    name: "CODECHUM",
+    location: "Cebu",
+    period: "Nov 20, 2025",
+    description: "Visited at CDU where we learned about the origins of CodeChum, which started as a thesis paper and evolved into a platform to help students learn programming.",
+  },
+  {
+    id: 4,
+    name: "MATA TECHNOLOGIES INC",
+    location: "Cebu",
+    period: "May 21, 2025",
+    description: "A company with a flexible work environment where employees can work from home. The staff was kind and approachable.",
+  },
+  {
+    id: 5,
+    name: "T.A.R.S.I.E.R. 117",
+    location: "Bohol",
+    period: "Nov 22, 2025",
+    description: "Tagbilaran 911 emergency response center. Very accommodating and approachable team dedicated to monitoring and protecting the city.",
   },
 ];
 
@@ -107,7 +128,7 @@ const CompaniesSection = () => {
                   <h3 className="font-serif text-2xl md:text-3xl text-display mb-2 hover-line inline-block">
                     {company.name}
                   </h3>
-                  <p className="caption">{company.role}</p>
+                  <p className="caption">{company.location}</p>
                 </div>
                 <p className="caption md:pt-2">{company.period}</p>
               </div>

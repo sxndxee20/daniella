@@ -4,45 +4,41 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
 interface JournalEntry {
   id: number;
-  day: string;
-  title: string;
   date: string;
-  preview: string;
-  image: string;
+  company: string;
+  observation: string;
 }
 
 const journalEntries: JournalEntry[] = [
   {
     id: 1,
-    day: "Day 1",
-    title: "Beginning",
-    date: "Date",
-    preview: "Initial observations and first day documentation of the internship experience.",
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80",
+    date: "Nov 19, 2025",
+    company: "Worldtech Information Solutions, Inc.",
+    observation: "When we bus arrived in Worldtech, I noticed that their place was a little bit cramped and tight. When we went inside, I saw analog telephone and machines. I also perceived that the place wasn't suitable for having forty plus guests. However, the staffs were really accessible and we also engaged in their fairly good game. Overall, Worldtech is a small but terrific in terms of place but they are a huge company and has a lot of partners.",
   },
   {
     id: 2,
-    day: "Day 2",
-    title: "Learning",
-    date: "Date",
-    preview: "Continued learning and adaptation to the professional environment.",
-    image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80",
+    date: "Nov 20, 2025",
+    company: "Rivan IT Cebu",
+    observation: "Their place was fresh and not crowded. I also noticed that they are very engaging and they teach students very well. They also explained certifications very well especially how important and connected it is in Information Technology.",
   },
   {
     id: 3,
-    day: "Day 3",
-    title: "Progress",
-    date: "Date",
-    preview: "Documentation of skills development and project contributions.",
-    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80",
+    date: "Nov 20, 2025",
+    company: "CodeChum",
+    observation: "We went to CDU instead of their company but we still felt entertained and welcomed by Mr. Xavier. His brother is the creator of CodeChum and he decided to join to help other people. They talked about how CodeChum started as a thesis paper and his brother asked us to try their website.",
   },
   {
     id: 4,
-    day: "Day 4",
-    title: "Conclusion",
-    date: "Date",
-    preview: "Final reflections and synthesis of the internship experience.",
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80",
+    date: "Nov 22, 2025",
+    company: "T.A.R.S.I.E.R. 117",
+    observation: "Tagbilaran 911 was very accommodating and approachable. They were indeed on their jobs watching the city.",
+  },
+  {
+    id: 5,
+    date: "May 21, 2025",
+    company: "Mata Technologies, Inc.",
+    observation: "Their place was a bit small but its because their employees can actually work from home most of the time. Their staffs were kind and approachable.",
   },
 ];
 
@@ -108,7 +104,7 @@ const JournalSection = () => {
             }`}
             style={{ transitionDelay: "300ms" }}
           >
-            Scanned pages from the internship journal, preserving the handwritten record of daily experiences and reflections.
+            Handwritten observations from the educational tour, documenting experiences and reflections from company visits.
           </p>
         </div>
 
@@ -125,25 +121,15 @@ const JournalSection = () => {
               onMouseEnter={() => setHoveredId(entry.id)}
               onMouseLeave={() => setHoveredId(null)}
             >
-              <div className="flex gap-6">
-                {/* Journal page preview */}
-                <div className="w-28 h-36 bg-muted flex-shrink-0 overflow-hidden image-shine">
-                  <img
-                    src={entry.image}
-                    alt={`Journal ${entry.day}`}
-                    className="w-full h-full object-cover transition-all duration-700 grayscale-[20%] group-hover:grayscale-0"
-                    loading="lazy"
-                  />
-                </div>
-
+              <div className="flex flex-col">
                 {/* Entry info */}
                 <div className="flex-1">
-                  <p className="caption mb-3">{entry.day}</p>
+                  <p className="caption mb-3">{entry.date}</p>
                   <h3 className="font-serif text-xl md:text-2xl text-display mb-3 hover-line inline-block">
-                    {entry.title}
+                    {entry.company}
                   </h3>
-                  <p className="text-body font-sans font-light text-sm leading-relaxed">
-                    {entry.preview}
+                  <p className="text-body font-sans font-light text-sm leading-relaxed line-clamp-4">
+                    {entry.observation}
                   </p>
                 </div>
               </div>
@@ -156,22 +142,17 @@ const JournalSection = () => {
       <Dialog open={!!selectedEntry} onOpenChange={() => setSelectedEntry(null)}>
         <DialogContent className="max-w-3xl bg-background border-border p-0 overflow-hidden animate-scale-in">
           <VisuallyHidden>
-            <DialogTitle>{selectedEntry?.title}</DialogTitle>
+            <DialogTitle>{selectedEntry?.company}</DialogTitle>
           </VisuallyHidden>
           {selectedEntry && (
-            <div>
-              <img
-                src={selectedEntry.image}
-                alt={`Journal ${selectedEntry.day}`}
-                className="w-full h-auto"
-              />
-              <div className="p-10">
-                <p className="caption mb-3">{selectedEntry.day}</p>
-                <h3 className="font-serif text-3xl text-display mb-4">
-                  {selectedEntry.title}
-                </h3>
-                <p className="text-body font-sans font-light leading-relaxed">
-                  {selectedEntry.preview}
+            <div className="p-10">
+              <p className="caption mb-3">{selectedEntry.date}</p>
+              <h3 className="font-serif text-3xl text-display mb-6">
+                {selectedEntry.company}
+              </h3>
+              <div className="border-l-2 border-divider pl-6">
+                <p className="text-body font-sans font-light leading-relaxed whitespace-pre-wrap">
+                  {selectedEntry.observation}
                 </p>
               </div>
             </div>

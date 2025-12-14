@@ -110,7 +110,7 @@ const WelcomeScreen = ({ onComplete }: WelcomeScreenProps) => {
               phase >= 2 ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
             }`}
           >
-            Daniella Anne
+            Educational Tour 2025
           </h1>
         </div>
         
@@ -121,7 +121,7 @@ const WelcomeScreen = ({ onComplete }: WelcomeScreenProps) => {
               phase >= 3 ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
             }`}
           >
-            Andebor
+            Cebu & Bohol
           </p>
         </div>
 

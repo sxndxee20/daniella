@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import profileImage from "@/assets/cebu/19763256-c6e4-4c36-bd22-684672c28431.jpg";
 
 const PersonalInfoSection = () => {
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
@@ -119,8 +120,12 @@ const PersonalInfoSection = () => {
                       }} />
                     </div>
                     
-                    <div className="w-36 h-36 rounded-full bg-background/80 backdrop-blur flex items-center justify-center border border-border shadow-lg transition-transform duration-500 group-hover:scale-105">
-                      <span className="font-serif text-5xl text-display">DA</span>
+                    <div className="w-full h-full flex items-center justify-center">
+                      <img
+                        src={profileImage}
+                        alt="Daniella Anne"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
                     </div>
                   </div>
                   

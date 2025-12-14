@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import certImage from "@/assets/cert.jpg";
 
 interface Certificate {
   id: number;
@@ -14,23 +15,9 @@ const certificates: Certificate[] = [
   {
     id: 1,
     title: "Certificate of Completion",
-    issuer: "Institution Name",
-    date: "2024",
-    image: "https://images.unsplash.com/photo-1589330694653-ded6df03f754?w=800&q=80",
-  },
-  {
-    id: 2,
-    title: "Professional Training",
-    issuer: "Organization",
-    date: "2024",
-    image: "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=800&q=80",
-  },
-  {
-    id: 3,
-    title: "Academic Achievement",
-    issuer: "University",
-    date: "2024",
-    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80",
+    issuer: "World of Adventures Travel and Tours",
+    date: "November 22, 2025",
+    image: certImage,
   },
 ];
 
@@ -100,14 +87,14 @@ const CertificatesSection = () => {
           </p>
         </div>
 
-        {/* Certificates grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Certificates grid - centered single certificate */}
+        <div className="flex justify-center">
           {certificates.map((cert, index) => (
             <div
               key={cert.id}
-              className={`document-card cursor-pointer transition-all duration-700 ${
+              className={`document-card cursor-pointer transition-all duration-700 max-w-md ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-              } ${hoveredId && hoveredId !== cert.id ? "opacity-40 scale-[0.98]" : ""}`}
+              }`}
               style={{ transitionDelay: `${400 + index * 100}ms` }}
               onClick={() => setSelectedCert(cert)}
               onMouseEnter={() => setHoveredId(cert.id)}
